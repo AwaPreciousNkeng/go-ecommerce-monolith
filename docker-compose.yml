@@ -1,0 +1,26 @@
+services:
+  mongodb:
+    image: mongo
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"     
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: pcodes
+      MONGO_INITDB_ROOT_PASSWORD: pcodes
+    volumes:
+      - mongo-data:/data/db 
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express
+    restart: unless-stopped
+    ports:
+      - "8081:8081"           
+    environment:
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "false" 
+      ME_CONFIG_MONGODB_SERVER: mongodb 
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo-data:
