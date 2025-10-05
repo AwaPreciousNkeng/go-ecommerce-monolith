@@ -1,0 +1,73 @@
+# ---- Go ----
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go build cache
+/build/
+dist/
+vendor/
+
+# Dependency directories
+/go.sum
+/go.work
+/go.work.sum
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+*.bak
+*.log
+
+# MacOS / Linux
+.DS_Store
+Thumbs.db
+
+# ---- Config / Environment ----
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# ---- Docker ----
+/docker-data/
+/docker-compose.override.yml
+**/Dockerfile.local
+**/Dockerfile.dev
+
+# ---- Cloudinary Uploads (Local Cache) ----
+uploads/users/
+uploads/products/
+
+# ---- Node (if frontend present in repo) ----
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+
+# ---- Logs ----
+logs/
+*.log
+logfile.txt
+
+# ---- Coverage / Tests ----
+coverage/
+*.coverprofile
+
+# ---- Temporary Files ----
+tmp/
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
