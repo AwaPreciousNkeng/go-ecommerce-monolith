@@ -17,7 +17,7 @@ type Order struct {
 	ShippingAddr string            `bson:"shipping_addr" json:"shipping_addr"`
 	Status       string             `bson:"status" json:"status"` // "pending", "paid", "shipped", "delivered", "cancelled"
 
-	PlacedAt     time.Time          `bson:"placed_at" json:"placed_at"`
+	CreatedAt     time.Time          `bson:"placed_at" json:"placed_at"`
 	UpdatedAt    time.Time          `bson:"updated_at" json:"updated_at"`
 }
 

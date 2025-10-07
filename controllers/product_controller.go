@@ -2,7 +2,6 @@ package controllers
 
 import (
 	"context"
-	"hash/crc32"
 	"net/http"
 	"time"
 
@@ -65,12 +64,59 @@ func GetAllProducts(client *mongo.Client) gin.HandlerFunc {
 func GetProductById(client *mongo.Client) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		productID := c.Param("id")
-
+		var product models.Product
+		
 		productCollection := database.OpenCollection("products", client)
-		ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 		defer cancel()
 
-		var product models.Product
-		err := productCollection.FindOne(ctx, bson.M{})
+		
+		err := productCollection.FindOne(ctx, bson.M{"_id": productID}).Decode(&product)
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Product not found"})
+			return
+		}
+
+		c.JSON(http.StatusOK, product)
+	}
+}
+
+func GetProductsByCategory(client *mongo.Client) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		category := c.Param("category")
+		var products []models.Product
+
+		productCollection := database.OpenCollection("products", client)
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		cursor, err:= productCollection.Find(ctx, bson.M{"category": category})
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Products with the category "+category+" not found"})
+			return
+		}
+		cursor.All(ctx, &products)
+
+		c.JSON(http.StatusOK, products)
+	}
+}
+
+func GetProductsByBrand(client *mongo.Client) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		brand := c.Param("brand")
+		var products []models.Product
+
+		productCollection := database.OpenCollection("products", client)
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		cursor, err:= productCollection.Find(ctx, bson.M{"brand": brand})
+		if err != nil {
+			c.JSON(http.StatusNotFound, gin.H{"error": "Products with the brand "+brand+" not found"})
+			return
+		}
+		cursor.All(ctx, &products)
+
+		c.JSON(http.StatusOK, products)
 	}
 }
